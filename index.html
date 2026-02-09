@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StorySketch AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              hand: ['"Patrick Hand"', 'cursive'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'pencil-move': 'pencilMove 2s infinite ease-in-out',
+            },
+            keyframes: {
+              pencilMove: {
+                '0%, 100%': { transform: 'rotate(0deg) translate(0, 0)' },
+                '50%': { transform: 'rotate(-10deg) translate(-5px, 5px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar for text area */
+      textarea::-webkit-scrollbar {
+        width: 8px;
+      }
+      textarea::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      textarea::-webkit-scrollbar-thumb {
+        background: #d1d5db; 
+        border-radius: 4px;
+      }
+      textarea::-webkit-scrollbar-thumb:hover {
+        background: #9ca3af; 
+      }
+      
+      /* SVG Animation Utilities */
+      .sketch-path {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        /* Initial state is hidden strokes */
+        stroke-dasharray: 10000;
+        stroke-dashoffset: 10000;
+        /* Initial state is hidden fill */
+        fill-opacity: 0;
+      }
+
+      .sketch-finished .sketch-path {
+        /* This class is added to force completion if needed, though we usually animate inline styles */
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+        transition: fill-opacity 1s ease-in;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+</head>
+  <body class="bg-stone-50 text-stone-900 font-sans antialiased h-screen overflow-hidden">
+    <div id="root"></div>
+  </body>
+</html>
